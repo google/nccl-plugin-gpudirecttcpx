@@ -720,8 +720,9 @@ tcpxResult_t tcpxConnectV5(void* octx, int dev, void* opaqueHandle, void** sendC
       }
 
       free(args->handle);
+      ncclResult_t ret = args->ret;
       free(args);
-      return args->ret;
+      return ret;
     }
   }
   return tcpxSuccess;
@@ -859,8 +860,9 @@ tcpxResult_t tcpxAcceptV5_v5(void* octx, void* listenComm, void** recvComm) {
         INFO(TCPX_NET, "recvComm %p", *recvComm);
       }
 
+      ncclResult_t ret = args->ret;
       free(args);
-      return args->ret;
+      return ret;
     }
   }
 
